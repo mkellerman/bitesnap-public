@@ -1,14 +1,39 @@
 version: 2
 updates:
+  # Jekyll dependencies (Ruby/Bundler)
   - package-ecosystem: bundler
-    directory: /
+    directory: /pages
     schedule:
-      interval: daily
-    allow:
-      - dependency-type: direct
+      interval: weekly
+      day: monday
+      time: "09:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "mkellerman"
+    assignees:
+      - "mkellerman"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "jekyll"
+
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
       time: "10:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
+    reviewers:
+      - "mkellerman"
+    assignees:
+      - "mkellerman"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "github-actions"
